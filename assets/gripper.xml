@@ -1,0 +1,179 @@
+<mujoco model="bcn3d_adaptive_gripper">
+  <compiler angle="degree" meshdir="meshes" inertiafromgeom="true" autolimits="true"/>
+
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="RK4" cone="elliptic"/>
+
+  <default>
+    <joint damping="1.0" armature="0.002"/>
+    <geom solref="0.003 1" solimp="0.95 0.995 0.001" condim="4" friction="1.0 0.05 0.01"/>
+
+    <default class="visual_mesh">
+      <geom type="mesh" mass="0" contype="0" conaffinity="0" group="2"/>
+    </default>
+
+    <default class="gear_collision">
+      <geom type="mesh" mass="0" friction="0.4 0.02 0.001" rgba="0.2 0.35 0.85 0.25" contype="0" conaffinity="0"/>
+    </default>
+
+    <default class="finger_collision">
+      <geom type="mesh" mass="0" friction="1.0 0.05 0.01" rgba="0.1 0.1 0.1 0.25" contype="0" conaffinity="0"/>
+    </default>
+  </default>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.95 0.96 1.0" rgb2="0.75 0.8 0.9" width="256" height="256"/>
+    <material name="gear_blue" rgba="0.05 0.2 0.8 1"/>
+    <material name="frame_red" rgba="0.75 0.1 0.1 1"/>
+    <material name="finger_black" rgba="0.08 0.08 0.08 1"/>
+    <material name="plate_dark" rgba="0.08 0.08 0.1 1"/>
+    <material name="object_mat" rgba="0.2 0.85 0.2 1"/>
+
+    <mesh name="idle_gear" file="gears/idol/Idol_Gear_B.STL" scale="0.001 0.001 0.001"/>
+    <mesh name="idle_gear_collision" file="gears/idol/collisions/Idol_Gear_B_collision.STL" scale="0.001 0.001 0.001"/>
+    <mesh name="idle_gear_collision_t1" file="gears/idol/collisions/Idol_Gear_B_collision_t1.STL" scale="0.001 0.001 0.001"/>
+    <mesh name="idle_gear_collision_t2" file="gears/idol/collisions/Idol_Gear_B_collision_t2.STL" scale="0.001 0.001 0.001"/>
+    <mesh name="idle_gear_collision_t3" file="gears/idol/collisions/Idol_Gear_B_collision_t3.STL" scale="0.001 0.001 0.001"/>
+    <mesh name="idle_gear_collision_t4" file="gears/idol/collisions/Idol_Gear_B_collision_t4.STL" scale="0.001 0.001 0.001"/>
+    <mesh name="idle_gear_collision_t5" file="gears/idol/collisions/Idol_Gear_B_collision_t5.STL" scale="0.001 0.001 0.001"/>
+    <mesh name="idle_gear_collision_t6" file="gears/idol/collisions/Idol_Gear_B_collision_t6.STL" scale="0.001 0.001 0.001"/>
+    <mesh name="idle_gear_collision_t7" file="gears/idol/collisions/Idol_Gear_B_collision_t7.STL" scale="0.001 0.001 0.001"/>
+    <mesh name="idle_gear_collision_t8" file="gears/idol/collisions/Idol_Gear_B_collision_t8.STL" scale="0.001 0.001 0.001"/>
+    <mesh name="idle_gear_collision_t9" file="gears/idol/collisions/Idol_Gear_B_collision_t9.STL" scale="0.001 0.001 0.001"/>
+    <mesh name="idle_gear_collision_t10" file="gears/idol/collisions/Idol_Gear_B_collision_t10.STL" scale="0.001 0.001 0.001"/>
+
+    <mesh name="servo_gear" file="gears/servo/Servo_Gear_B.STL" scale="0.001 0.001 0.001"/>
+    <mesh name="servo_gear_collision" file="gears/servo/collisions/Servo_Gear_B_collision.STL" scale="0.001 0.001 0.001"/>
+    <mesh name="servo_gear_collision_t1" file="gears/servo/collisions/Servo_Gear_B_collision_t1.STL" scale="0.001 0.001 0.001"/>
+    <mesh name="servo_gear_collision_t2" file="gears/servo/collisions/Servo_Gear_B_collision_t2.STL" scale="0.001 0.001 0.001"/>
+    <mesh name="servo_gear_collision_t3" file="gears/servo/collisions/Servo_Gear_B_collision_t3.STL" scale="0.001 0.001 0.001"/>
+    <mesh name="servo_gear_collision_t4" file="gears/servo/collisions/Servo_Gear_B_collision_t4.STL" scale="0.001 0.001 0.001"/>
+    <mesh name="servo_gear_collision_t5" file="gears/servo/collisions/Servo_Gear_B_collision_t5.STL" scale="0.001 0.001 0.001"/>
+    <mesh name="servo_gear_collision_t6" file="gears/servo/collisions/Servo_Gear_B_collision_t6.STL" scale="0.001 0.001 0.001"/>
+    <mesh name="servo_gear_collision_t7" file="gears/servo/collisions/Servo_Gear_B_collision_t7.STL" scale="0.001 0.001 0.001"/>
+    <mesh name="servo_gear_collision_t8" file="gears/servo/collisions/Servo_Gear_B_collision_t8.STL" scale="0.001 0.001 0.001"/>
+
+    <mesh name="pivot_arm" file="pivot/Pivot Arm B.STL" scale="0.001 0.001 0.001"/>
+
+    <mesh name="gripper_left" file="grippers/Gripper Left B.STL" scale="0.001 0.001 0.001"/>
+    <mesh name="gripper_left_collision_1" file="grippers/collisions/Gripper Left B collision 1.STL" scale="0.001 0.001 0.001"/>
+    <mesh name="gripper_left_collision_2" file="grippers/collisions/Gripper Left B collision 2.STL" scale="0.001 0.001 0.001"/>
+    <mesh name="gripper_left_collision_3" file="grippers/collisions/Gripper Left B collision 3.STL" scale="0.001 0.001 0.001"/>
+
+    <mesh name="bottom_plate" file="plates/Bottom Plate C.STL" scale="0.001 0.001 0.001"/>
+    <mesh name="top_plate" file="plates/Top_Plate_C.STL" scale="0.001 0.001 0.001"/>
+  </asset>
+
+  <worldbody>
+    <light name="main_light" pos="0 0 2" dir="0 0 -1"/>
+    <geom name="ground" type="plane" pos="0 0 0" size="0.8 0.8 0.1" rgba="0.82 0.86 0.9 1" contype="1" conaffinity="3"/>
+
+    <body name="gripper_base" pos="0 0 0.012">
+      <geom type="box" size="0.035 0.03 0.004" pos="0 0 0" rgba="0.15 0.15 0.17 1" contype="0" conaffinity="0"/>
+
+      <body name="base_bottom_plate" pos="0 0 -0.0045">
+        <geom class="visual_mesh" mesh="bottom_plate" pos="-0.025 -0.03 0" euler="180 -90 -90" material="plate_dark"/>
+      </body>
+
+      <body name="base_top_plate" pos="0 0 0.0025">
+        <geom class="visual_mesh" mesh="top_plate" pos="-0.025 0.03 0" euler="0 -90 -90" material="plate_dark"/>
+      </body>
+
+      <body name="gripper_carriage" pos="0 0 -0.004">
+        <inertial pos="0 0 0" mass="0.45" diaginertia="0.0012 0.0012 0.0012"/>
+        <joint name="lift" type="slide" axis="0 0 1" range="0.0 0.07" damping="2.2" limited="true"/>
+        <geom type="box" size="0.032 0.024 0.005" pos="0 0 0" rgba="0.22 0.22 0.24 1" contype="0" conaffinity="0"/>
+
+        <body name="left_idler" pos="-0.0004 -0.0135 0.009" euler="0 0 50">
+          <inertial pos="0 0 0" mass="0.04" diaginertia="0.00002 0.00002 0.00002"/>
+          <joint name="left_idler_joint" type="hinge" axis="0 0 1" damping="0.02"/>
+          <geom class="visual_mesh" mesh="idle_gear" pos="-0.040 0 -0.003" euler="90 -1 0" material="gear_blue"/>
+          <geom class="gear_collision" mesh="idle_gear_collision" pos="-0.040 0 -0.003" euler="90 -1 0"/>
+          <geom class="gear_collision" mesh="idle_gear_collision_t1" pos="-0.040 0 -0.003" euler="90 -1 0"/>
+          <geom class="gear_collision" mesh="idle_gear_collision_t2" pos="-0.040 0 -0.003" euler="90 -1 0"/>
+          <geom class="gear_collision" mesh="idle_gear_collision_t3" pos="-0.040 0 -0.003" euler="90 -1 0"/>
+          <geom class="gear_collision" mesh="idle_gear_collision_t4" pos="-0.040 0 -0.003" euler="90 -1 0"/>
+          <geom class="gear_collision" mesh="idle_gear_collision_t5" pos="-0.040 0 -0.003" euler="90 -1 0"/>
+          <geom class="gear_collision" mesh="idle_gear_collision_t6" pos="-0.040 0 -0.003" euler="90 -1 0"/>
+          <geom class="gear_collision" mesh="idle_gear_collision_t7" pos="-0.040 0 -0.003" euler="90 -1 0"/>
+          <geom class="gear_collision" mesh="idle_gear_collision_t8" pos="-0.040 0 -0.003" euler="90 -1 0"/>
+          <geom class="gear_collision" mesh="idle_gear_collision_t9" pos="-0.040 0 -0.003" euler="90 -1 0"/>
+          <geom class="gear_collision" mesh="idle_gear_collision_t10" pos="-0.040 0 -0.003" euler="90 -1 0"/>
+        </body>
+
+        <body name="right_idler" pos="-0.0004 0.0135 0.009" euler="0 0 -50">
+          <inertial pos="0 0 0" mass="0.04" diaginertia="0.00002 0.00002 0.00002"/>
+          <joint name="right_idler_joint" type="hinge" axis="0 0 1" damping="0.02"/>
+          <geom class="visual_mesh" mesh="idle_gear" pos="-0.040 0 -0.003" euler="90 -1 0" material="gear_blue"/>
+        </body>
+
+        <body name="servo_drive_body" pos="0 0.014 0.009" euler="0 0 -45">
+          <inertial pos="0 0 0" mass="0.05" diaginertia="0.00003 0.00003 0.00003"/>
+          <joint name="servo_gear" type="hinge" axis="0 0 1" range="-40 40" damping="0.02" limited="true"/>
+          <geom class="visual_mesh" mesh="servo_gear" pos="-0.040 0 -0.003" euler="90 0 0" material="gear_blue"/>
+          <geom class="gear_collision" mesh="servo_gear_collision" pos="-0.040 0 -0.003" euler="90 0 0"/>
+          <geom class="gear_collision" mesh="servo_gear_collision_t1" pos="-0.040 0 -0.003" euler="90 0 0"/>
+          <geom class="gear_collision" mesh="servo_gear_collision_t2" pos="-0.040 0 -0.003" euler="90 0 0"/>
+          <geom class="gear_collision" mesh="servo_gear_collision_t3" pos="-0.040 0 -0.003" euler="90 0 0"/>
+          <geom class="gear_collision" mesh="servo_gear_collision_t4" pos="-0.040 0 -0.003" euler="90 0 0"/>
+          <geom class="gear_collision" mesh="servo_gear_collision_t5" pos="-0.040 0 -0.003" euler="90 0 0"/>
+          <geom class="gear_collision" mesh="servo_gear_collision_t6" pos="-0.040 0 -0.003" euler="90 0 0"/>
+          <geom class="gear_collision" mesh="servo_gear_collision_t7" pos="-0.040 0 -0.003" euler="90 0 0"/>
+          <geom class="gear_collision" mesh="servo_gear_collision_t8" pos="-0.040 0 -0.003" euler="90 0 0"/>
+        </body>
+
+        <body name="left_pivot" pos="-0.020 -0.007 0.009">
+          <geom class="visual_mesh" mesh="pivot_arm" pos="0 0 0.003" euler="90 0 180" material="frame_red"/>
+        </body>
+
+        <body name="right_pivot" pos="-0.020 0.007 0.009">
+          <geom class="visual_mesh" mesh="pivot_arm" pos="0 0 0.003" euler="90 0 180" material="frame_red"/>
+        </body>
+
+        <body name="left_finger_carriage" pos="-0.055 0 0.012">
+          <inertial pos="0 0 0" mass="0.09" diaginertia="0.00008 0.00008 0.00008"/>
+          <joint name="left_slide" type="slide" axis="1 0 0" range="0.0 0.055" damping="2.0" limited="true"/>
+
+          <geom class="visual_mesh" mesh="gripper_left" pos="-0.01002 -0.01299 -0.009" euler="90 0 0" material="finger_black"/>
+          <geom class="finger_collision" mesh="gripper_left_collision_1" pos="-0.01002 -0.01299 -0.009" euler="90 0 0"/>
+          <geom class="finger_collision" mesh="gripper_left_collision_2" pos="-0.01002 -0.01299 -0.009" euler="90 0 0"/>
+          <geom class="finger_collision" mesh="gripper_left_collision_3" pos="-0.01002 -0.01299 -0.009" euler="90 0 0"/>
+          <geom name="left_contact_pad" type="box" pos="0.034 0 0" size="0.0045 0.014 0.012" friction="1.2 0.07 0.01" rgba="0.15 0.15 0.15 0.4" contype="2" conaffinity="2"/>
+        </body>
+
+        <body name="right_finger_carriage" pos="0.055 0 0.012">
+          <inertial pos="0 0 0" mass="0.09" diaginertia="0.00008 0.00008 0.00008"/>
+          <joint name="right_slide" type="slide" axis="-1 0 0" range="0.0 0.055" damping="2.0" limited="true"/>
+
+          <geom class="visual_mesh" mesh="gripper_left" pos="-0.01002 0.01299 0.009" euler="-90 0 0" material="finger_black"/>
+          <geom class="finger_collision" mesh="gripper_left_collision_1" pos="-0.01002 0.01299 0.009" euler="-90 0 0"/>
+          <geom class="finger_collision" mesh="gripper_left_collision_2" pos="-0.01002 0.01299 0.009" euler="-90 0 0"/>
+          <geom class="finger_collision" mesh="gripper_left_collision_3" pos="-0.01002 0.01299 0.009" euler="-90 0 0"/>
+          <geom name="right_contact_pad" type="box" pos="-0.034 0 0" size="0.0045 0.014 0.012" friction="1.2 0.07 0.01" rgba="0.15 0.15 0.15 0.4" contype="2" conaffinity="2"/>
+        </body>
+      </body>
+    </body>
+
+    <body name="object" pos="0 0 0.022">
+      <freejoint name="object_free"/>
+      <geom name="object_geom" type="box" size="0.01 0.01 0.01" mass="0.08" material="object_mat" friction="0.9 0.05 0.01" contype="3" conaffinity="3"/>
+    </body>
+  </worldbody>
+
+  <contact>
+    <exclude body1="left_finger_carriage" body2="gripper_carriage"/>
+    <exclude body1="right_finger_carriage" body2="gripper_carriage"/>
+    <exclude body1="left_finger_carriage" body2="right_finger_carriage"/>
+  </contact>
+
+  <equality>
+    <joint joint1="left_idler_joint" joint2="servo_gear" polycoef="0 1 0 0 0"/>
+    <joint joint1="right_idler_joint" joint2="servo_gear" polycoef="0 -1 0 0 0"/>
+  </equality>
+
+  <actuator>
+    <position name="left_finger_act" joint="left_slide" kp="450" ctrlrange="0.0 0.055"/>
+    <position name="right_finger_act" joint="right_slide" kp="450" ctrlrange="0.0 0.055"/>
+    <position name="lift_act" joint="lift" kp="350" ctrlrange="0.0 0.06"/>
+    <motor name="servo_drive" joint="servo_gear" gear="20" ctrlrange="-1.0 1.0" ctrllimited="true"/>
+  </actuator>
+</mujoco>

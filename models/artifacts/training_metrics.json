@@ -1,0 +1,66 @@
+{
+  "classification_task": {
+    "target": "success",
+    "features": [
+      "finger_target",
+      "finger_position_final",
+      "object_mass",
+      "object_height",
+      "object_half_size",
+      "object_friction",
+      "disturbance_force",
+      "object_lateral_offset",
+      "contact_count_mean",
+      "contact_count_max",
+      "total_contact_count_mean",
+      "object_speed_mean",
+      "object_speed_final"
+    ],
+    "metrics": {
+      "logistic_regression": {
+        "accuracy": 0.8607954545454546,
+        "precision": 0.9451476793248945,
+        "recall": 0.8615384615384616,
+        "f1": 0.9014084507042254,
+        "roc_auc": 0.9408026755852843
+      },
+      "random_forest": {
+        "accuracy": 0.9375,
+        "precision": 0.9473684210526315,
+        "recall": 0.9692307692307692,
+        "f1": 0.9581749049429658,
+        "roc_auc": 0.9750836120401338
+      },
+      "test_size": 0.2,
+      "num_train": 1408,
+      "num_test": 352,
+      "positive_rate_test": 0.7386363636363636
+    }
+  },
+  "regression_task": {
+    "target": "optimal_finger_target",
+    "features": [
+      "object_mass",
+      "object_height",
+      "object_half_size",
+      "object_friction",
+      "disturbance_force",
+      "object_lateral_offset"
+    ],
+    "metrics": {
+      "linear_regression": {
+        "mae": 0.002138636793613209,
+        "rmse": 0.00292950588468762,
+        "r2": 0.5175597164237761
+      },
+      "random_forest_regressor": {
+        "mae": 0.0019572004692864436,
+        "rmse": 0.0030268478521748494,
+        "r2": 0.48496588489835
+      },
+      "test_size": 0.2,
+      "num_train": 173,
+      "num_test": 44
+    }
+  }
+}
